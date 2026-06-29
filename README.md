@@ -35,6 +35,13 @@ sequenceDiagram
 
 ## 🚀 セットアップ手順
 
+はじめに、本リポジトリをご自身のローカル環境にクローン（ダウンロード）した状態で進めてください。
+
+```bash
+git clone https://github.com/[ご自身のユーザー名]/kumon-notificator.git
+cd kumon-notificator
+```
+
 セットアップは以下の 5 ステップで行います。
 
 ### STEP 1. LINE Developers で公式アカウントの準備
@@ -50,12 +57,34 @@ sequenceDiagram
 
 ---
 
-### STEP 2. Google Apps Script (GAS) の作成
+### STEP 2. Google Apps Script (GAS) の作成とコードのデプロイ
 
+プログラムをGASに登録する方法として、**「方法A: 手動でのコピー＆ペースト（最も簡単）」** または **「方法B: claspを利用したコマンドライン同期（開発者向け）」** のどちらかを行います。
+
+#### 【方法A】手動でコピー＆ペーストしてデプロイ
 1. **[Google Apps Script](https://script.google.com/)** にアクセスし、**「新しいプロジェクト」** をクリックします。
-2. 左上のプロジェクト名を `kumon-notificator` などに変更します。
-3. デフォルトで存在する `コード.gs` 内のコードをすべて削除し、このリポジトリの [gas/Code.js](gas/Code.js) の内容をコピー＆ペーストします。
-4. プロジェクトを保存（フロッピーアイコンまたは `Ctrl+S` / `Cmd+S`）します。
+2. 左上のプロジェクト名を `kumon-notificator` に変更します。
+3. 初期状態の `コード.gs` 内のコードをすべて削除し、クローンしたリポジトリの [gas/Code.js](gas/Code.js) の内容をすべてコピー＆ペーストします。
+4. プロジェクトを保存（フロッピーアイコンをクリック、または `Ctrl+S` / `Cmd+S`）します。
+
+#### 【方法B】clasp を使用してローカルから自動デプロイ
+1. **Google Apps Script API の有効化**:
+   [Google Apps Script ユーザー設定](https://script.google.com/home/usersettings) にアクセスし、Google Apps Script API を **オン** にします。
+2. **claspのインストールとログイン**:
+   ```bash
+   npm install -g @google/clasp
+   clasp login
+   ```
+3. **プロジェクトの作成とプッシュ**:
+   本プロジェクトのルートディレクトリで以下を実行します：
+   ```bash
+   # GASプロジェクトをウェブアプリとして新規作成
+   clasp create --title "kumon-notificator" --rootDir ./gas
+   
+   # ローカルのコードをGASに同期（反映）
+   clasp push
+   ```
+4. 同期完了後、ブラウザで [Google Apps Script](https://script.google.com/) にアクセスし、新しく作成されたプロジェクトを開きます。
 
 ---
 
